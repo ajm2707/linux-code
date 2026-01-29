@@ -1,3 +1,6 @@
 main.d
 obj/main.o
 HelloWorld
+obj/
+*.o
+*.d
