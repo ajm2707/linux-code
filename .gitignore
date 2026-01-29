@@ -4,3 +4,4 @@ HelloWorld
 obj/
 *.o
 *.d
+src/main
