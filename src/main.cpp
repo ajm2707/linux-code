@@ -13,7 +13,7 @@ int main (void) {
     node2->m_pu_nextNode->m_pu_nextNode = new node(11);
     node2->m_pu_nextNode->m_pu_nextNode->m_pu_nextNode = new node(4);
 
-    mergeListsAndSort(node1, node2);
+    mergeListAndSort_Method2(node1, node2);
 
     return 0;
 }

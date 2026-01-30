@@ -10,3 +10,4 @@ class node
 
 
 void mergeListsAndSort(node* pList1, node* pList2);
+void mergeListAndSort_Method2(node* pList1, node* pList2);

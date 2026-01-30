@@ -126,3 +126,77 @@ void mergeListsAndSort(node* pList1, node* pList2)
     printList(pNodeMergedList);
     std::cout << "\n ";
 }
+
+void mergeListAndSort_Method2(node* pNode1, node* pNode2) 
+{
+    std::cout << "\r\n\r\n List1 = ";
+    printList(pNode1);
+
+    std::cout << "\r\n\r\n List2 = ";
+    printList(pNode2);
+
+    node* pListMHead = nullptr;
+    node* pNodeTempCurrent = nullptr;
+
+    for(int i=0;i<2;i++)
+    {
+        node* pNodeTempInput = nullptr;
+        if(0 == i)
+        {
+            pNodeTempInput = pNode1;
+        }
+        else{
+            pNodeTempInput = pNode2;
+        }
+        
+        while(pNodeTempInput != nullptr)
+        {
+            pNodeTempCurrent = new node(pNodeTempInput->m_i_value);
+
+            if(nullptr == pListMHead)
+            {
+                pListMHead = pNodeTempCurrent;
+            }
+            else
+            {
+                bool bNodeAdded = false;
+                node* pNodeTempM = pListMHead;
+                node* pNodeTempP = nullptr;
+                while(pNodeTempM != nullptr)
+                {
+                    if(pNodeTempInput->m_i_value < pNodeTempM->m_i_value)
+                    {
+                        if(pNodeTempP == nullptr)
+                        {
+                            pNodeTempCurrent->m_pu_nextNode = pListMHead;
+                            pListMHead = pNodeTempCurrent;
+                        }
+                        else
+                        {
+                            pNodeTempCurrent->m_pu_nextNode = pNodeTempP->m_pu_nextNode;
+                            pNodeTempP->m_pu_nextNode = pNodeTempCurrent;
+                        }
+                        bNodeAdded = true;
+                        break;
+                    }
+                    pNodeTempP = pNodeTempM;
+                    pNodeTempM = pNodeTempM->m_pu_nextNode;
+                }
+
+                if(false == bNodeAdded)
+                {
+                    pNodeTempP->m_pu_nextNode = pNodeTempCurrent;
+                }
+            }
+
+            std::cout << "\r\n\r\n List sorted (pass): ";
+            printList(pListMHead);
+
+            pNodeTempInput = pNodeTempInput->m_pu_nextNode;
+        }
+    }
+
+    std::cout << "\r\n\r\n List sorted (method 2): ";
+    printList(pListMHead);
+    std::cout << "\r\n\r\n";
+}
